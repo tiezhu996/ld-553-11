@@ -3,6 +3,7 @@ from django.utils import timezone
 
 from apps.charging.models import ChargingPile
 from apps.common.constants.enums import OrderStatus, PaymentStatus, PileStatus, VehicleStatus
+from apps.geofence.services import GeofenceService
 from apps.orders.models import TripOrder
 from apps.vehicles.models import Vehicle
 
@@ -16,6 +17,7 @@ class DashboardService:
         return {
             "vehicles_online": Vehicle.objects.filter(status=VehicleStatus.OPERATING).count(),
             "vehicles_total": Vehicle.objects.count(),
+            "vehicles_outside_geofence": GeofenceService.count_outside_vehicles(),
             "today_orders": TripOrder.objects.filter(created_at__date=today).count(),
             "today_revenue": TripOrder.objects.filter(created_at__date=today, payment_status=PaymentStatus.PAID).aggregate(total=Sum("fare"))["total"] or 0,
             "pile_utilization": round(used_piles / total_piles * 100, 2),

@@ -10,6 +10,7 @@ const routes: Routes = [
   { path: 'charging', canActivate: [AuthGuard], loadChildren: () => import('./charging/charging.module').then(m => m.ChargingModule) },
   { path: 'orders', canActivate: [AuthGuard], loadChildren: () => import('./orders/orders.module').then(m => m.OrdersModule) },
   { path: 'dashboard', canActivate: [AuthGuard, RoleGuard], data: { roles: ['OPERATOR', 'ADMIN'] }, loadChildren: () => import('./dashboard/dashboard.module').then(m => m.DashboardModule) },
+  { path: 'geofences', canActivate: [AuthGuard, RoleGuard], data: { roles: ['OPERATOR', 'ADMIN'] }, loadChildren: () => import('./geofence/geofence.module').then(m => m.GeofenceModule) },
   { path: '', pathMatch: 'full', redirectTo: 'map' },
   { path: '**', redirectTo: 'map' }
 ];

@@ -13,4 +13,5 @@ export interface Vehicle {
   insurance_expiry: string;
   lat: string;
   lng: string;
+  is_out_of_geofence?: boolean;
 }

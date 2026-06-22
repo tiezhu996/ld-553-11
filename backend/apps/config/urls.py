@@ -3,6 +3,7 @@ from rest_framework.routers import DefaultRouter
 
 from apps.charging.views import ChargingPileViewSet
 from apps.common.views import AuditLogViewSet, health
+from apps.geofence.views import GeofenceViewSet
 from apps.maintenance.views import MaintenanceRecordViewSet
 from apps.orders.views import TripOrderViewSet
 from apps.users.views import LoginView, UserViewSet
@@ -15,6 +16,7 @@ router.register("orders", TripOrderViewSet, basename="orders")
 router.register("maintenance-records", MaintenanceRecordViewSet, basename="maintenance-records")
 router.register("users", UserViewSet, basename="users")
 router.register("audit-logs", AuditLogViewSet, basename="audit-logs")
+router.register("geofences", GeofenceViewSet, basename="geofences")
 
 urlpatterns = [
     path("health/", health),

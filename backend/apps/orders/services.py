@@ -3,7 +3,9 @@ from uuid import uuid4
 
 from apps.common.constants.enums import OrderStatus, PaymentStatus
 from apps.common.exceptions import BusinessException
+from apps.geofence.services import GeofenceService
 from apps.orders.models import TripOrder
+from apps.vehicles.models import Vehicle
 
 
 class OrderService:
@@ -21,6 +23,10 @@ class OrderService:
     def set_status(cls, order: TripOrder, status: str, vehicle_id=None) -> TripOrder:
         if status not in cls.transitions.get(order.status, set()):
             raise BusinessException("订单状态流转不合法")
+        if status == OrderStatus.ACCEPTED and vehicle_id:
+            vehicle = Vehicle.objects.filter(id=vehicle_id).first()
+            if vehicle and GeofenceService.is_vehicle_outside(vehicle):
+                raise BusinessException("该车辆已超出电子围栏范围，禁止接单")
         order.status = status
         if vehicle_id:
             order.vehicle_id = vehicle_id
